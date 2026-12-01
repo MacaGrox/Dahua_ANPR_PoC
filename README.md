@@ -1,5 +1,3 @@
----
-```markdown
 # Dahua Automatic Number Plate Recognition (ANPR) PoC
 
 Python Proof of Concept (PoC) middleware developed during a Technical Informatics (*Technische Informatica*) internship at **Dahua Europe B.V.** (Zoetermeer, the Netherlands).  
