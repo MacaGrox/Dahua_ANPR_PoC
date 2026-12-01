@@ -1,7 +1,3 @@
----
-
-### 2. `Dahua_ANPR_PoC` 的 `README.md`
-
 ```markdown
 # Dahua Automatic Number Plate Recognition (ANPR) PoC
 
