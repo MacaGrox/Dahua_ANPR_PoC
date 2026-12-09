@@ -20,7 +20,7 @@ TIMEOUT = 10
 # =========================
 FTP_HOST = "192.168.255.10"
 FTP_PORT = 21
-FTP_USERNAME = "FTPPusher"
+FTP_USERNAME = "mosaic"
 FTP_PASSWORD = "mosaic"
 FTP_REMOTE_DIR = "/"
 
@@ -52,12 +52,12 @@ def parse_dahua_response(text: str):
             )
         else:
             # Match indexed fields such as: items[0].Summary.TrafficCar.PlateNumber
-            # Formatts are like: "items[0].Summary.TrafficCar.PlateNumber"
+            # Format are like: "items[0].Summary.TrafficCar.PlateNumber"
             if key.startswith("items[") and "]." in key:
-                # cut according to ] and put the left part which is "items[" into left_part and thesummary and so as field
+                # cut according to ] and put the left part which is "items[" into left_part and the summary and so as field
                 left_part, field = key.split("].", 1)
 
-                # cut it with the [ and see it as a dictionary, take the 1 place out from the "items[0" which is the number, and tranlate into an index
+                # cut it with the [ and see it as a dictionary, take the 1 place out from the "items[0" which is the number, and translate into an index
                 index = int(left_part.split("[")[1])
 
                 # if there is no dic, make a default one
@@ -81,7 +81,7 @@ def get_camera_time() -> datetime:
             ]  # example return: result=2026-11-03 16:50:00\r\n
             cam_time = datetime.strptime(
                 time_str, "%Y-%m-%d %H:%M:%S"
-            )  # use string parse time, change string into the times
+            )  # use the string parse time, change string into the times
             print(f"[*] Device system time synced: {cam_time}")
             return cam_time
     except requests.RequestException:
@@ -180,7 +180,7 @@ def close_finder(object_id: str):
 
 
 def export_csv(records: list, now: datetime) -> Path:
-    """Write valid ANPR records into a semicolon-separated UTF-8 BOM CSV file, as the formaat that clients needs"""
+    """Write valid ANPR records into a semicolon-separated UTF-8 BOM CSV file matching the client's schema"""
     csv_path = Path(f"ANPR_Records_{now.strftime('%Y%m%d_%H%M%S')}.csv")
     fieldnames = ["Time", "Plate Number", "Plate Color", "Speed (km/h)"]
 
@@ -260,7 +260,7 @@ def main():
             csv_file = export_csv(records, now)
             upload_to_ftp(csv_file)
         else:
-            print("[-] No valid license plate records found within this time" " range.")
+            print("[-] No valid license plate records found within this time range.")
 
     except Exception as e:
         print(f"[-] Error during ANPR batch extraction: {e}")
