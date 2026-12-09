@@ -36,4 +36,7 @@ Dahua_ANPR_PoC/
 │   └── Demo_ANPROneHour_BatchRun.mp4
 └── README.md
 ```
-## Repository Structure
+## Requirements
+requests>=2.31.0
+
+pip install requests
