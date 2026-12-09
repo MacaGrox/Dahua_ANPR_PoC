@@ -35,3 +35,5 @@ Dahua_ANPR_PoC/
 │   ├── AppendixK_Technical_Handover_Manual_HaiLamLuo_1091181.docx
 │   └── Demo_ANPROneHour_BatchRun.mp4
 └── README.md
+
+## Repository Structure
