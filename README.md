@@ -32,7 +32,7 @@ Dahua_ANPR_PoC/
 │   ├── AppendixI_ANPRRealTime_Flowchart_HaiLamLuo_1091181.drawio
 │   ├── AppendixI_ANPRRealTime_Flowchart_HaiLamLuo_1091181.jpg
 │   ├── AppendixJ_ANPR_TestReport_RobustnessAnalysis_HaiLamLuo_1091181.docx
-│   ├── AppendixK_Technical_Handover_Manual_HaiLamLuo_1091181.docx
+│   ├── 08_Handover_Manual_HaiLamLuo_1091181.docx
 │   └── Demo_ANPROneHour_BatchRun.mp4
 └── README.md
 ```
